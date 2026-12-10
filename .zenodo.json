@@ -1,0 +1,93 @@
+{
+  "title": "Degeneracy and complete minors in graphs of girth at least eleven",
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "name": "Peng, Qian",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": []
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "name": "Wu, Peiwei",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0008-3096-1669"
+          }
+        ]
+      },
+      "affiliations": []
+    }
+  ],
+  "description": "Every nonempty graph of girth at least eleven has degeneracy less than its Hadwiger number h, so h colors suffice for ordinary, list, online list, and correspondence coloring. Radius-one and radius-two contractions give all-order estimates at smaller girths. A graph of girth at least seven requires at most 2h colors in each setting. For maximum codegree at most s, explicit coefficients below ten hold through s = 6, and the coefficient one holds whenever h is at least 2^80 times the fourth power of s. For h between 1 and 10000 inclusive, every nonempty minor has average degree less than 20h - 4. A critical-subgraph inequality bounds the ordinary chromatic number using the rank of cycles of length at most ten and applies to arbitrary independent blow-ups of graphs of girth at least eleven. At every fixed chromatic number k at least five, triangle-free vertex-critical graphs can have arbitrarily many independent seven-cycles per vertex per unit of Hadwiger number.",
+  "publisher": "Zenodo",
+  "resource_type": {
+    "id": "publication-preprint"
+  },
+  "version": "1.0.0",
+  "publication_date": "2026-12-10",
+  "rights": [
+    {
+      "id": "cc-by-4.0"
+    }
+  ],
+  "languages": [
+    {
+      "id": "eng"
+    }
+  ],
+  "subjects": [
+    {
+      "subject": "MSC 2020 05C15 (Coloring of graphs and hypergraphs)"
+    },
+    {
+      "subject": "MSC 2020 05C83 (Graph minors)"
+    },
+    {
+      "subject": "MSC 2020 05C35 (Extremal problems in graph theory)"
+    },
+    {
+      "subject": "MSC 2020 05C38 (Paths and cycles)"
+    },
+    {
+      "subject": "Hadwiger number"
+    },
+    {
+      "subject": "degeneracy"
+    },
+    {
+      "subject": "list coloring"
+    },
+    {
+      "subject": "correspondence coloring"
+    },
+    {
+      "subject": "paintability"
+    },
+    {
+      "subject": "girth"
+    },
+    {
+      "subject": "codegree"
+    },
+    {
+      "subject": "cycle space"
+    },
+    {
+      "subject": "critical graphs"
+    }
+  ]
+}

@@ -1,0 +1,1254 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,top=.87in,bottom=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Degeneracy and complete minors in graphs of girth at least eleven},
+  pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Graph minors and graph coloring}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\dg}{\operatorname{degen}}
+\newcommand{\DP}{\mathrm{DP}}
+\newcommand{\cmax}{\mathcal C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\avg}{\overline d}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\step}[1]{\smallskip\noindent\textit{#1.}\ }
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\title{\bfseries Degeneracy and complete minors in graphs\\ of girth at least eleven}
+\author{\begin{tabular}{c@{\hspace{2.3em}}c}
+Qian Peng\textsuperscript{*} & Peiwei Wu\\[-1pt]
+\scriptsize\href{https://orcid.org/0009-0009-2486-2485}{ORCID 0009-0009-2486-2485}&
+\scriptsize\href{https://orcid.org/0009-0008-3096-1669}{ORCID 0009-0008-3096-1669}
+\end{tabular}\\[3pt]
+\small\textsuperscript{*}Corresponding author\quad
+\href{mailto:qianpeng@student.unimelb.edu.au}{\small\texttt{qianpeng@student.unimelb.edu.au}}}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every nonempty graph of girth at least eleven has degeneracy less than its Hadwiger
+number \(h\). In particular, \(h\) colors suffice for list coloring, painting, and
+correspondence coloring. The proof contracts radius-two trees and compares the resulting
+average degree with explicit complete-minor thresholds. It applies at every \(h\) and
+uses neither of the finite certificates needed for our other bounds.
+At girth seven we obtain \(2h\) colors. At smaller girths and under bounded codegree
+we give explicit coefficients below ten, and for codegree at most \(s\) the coefficient
+one holds when \(h\ge 2^{80}s^4\). A related contraction counts independent cycles of
+length at most ten in a chromatically critical subgraph. Conversely, even at fixed
+chromatic number, triangle-free vertex-critical graphs can have arbitrarily many
+independent seven-cycles per vertex per unit of Hadwiger number.
+\end{abstract}
+\smallskip
+\noindent\small\textit{2020 Mathematics Subject Classification.} 05C15, 05C83, 05C35, 05C38.\normalsize
+
+\section{The girth-eleven bound}\label{sec:eleven}
+For a finite simple graph \(G\), write \(h(G)\) for the largest order of a complete
+minor. A model consists of disjoint nonempty connected vertex sets, with an edge
+between each pair of sets. The degeneracy \(\dg(G)\) is the largest minimum degree of
+a nonempty subgraph. On the empty graph we set \(h\), degeneracy and all four
+coloring parameters to zero. Forests have infinite girth. Throughout, \(H\) is
+a positive integer. A \emph{minor density cap} \(D\)
+bounds the average degree \(2|E|/|V|\) of every nonempty minor of the graph at hand.
+
+\begin{theorem}\label{thm:eleven}
+Every nonempty graph \(G\) of girth at least eleven satisfies
+\(\dg(G)\le h(G)-1\). Consequently
+\[
+ \cmax(G):=\max\{\chi(G),\chi_\ell(G),\chi_P(G),\chi_{\DP}(G)\}\le h(G).
+\]
+Equality in both bounds holds for forests containing an edge and for odd cycles
+of length at least eleven.
+\end{theorem}
+
+K\"uhn and Osthus proved the ordinary chromatic inequality at girth nineteen and
+for sufficiently highly chromatic \(C_4\)-free graphs \cite[Corollaries~4 and~8]{KO03}.
+At girth eleven their Theorem~1 gives a minor of minimum degree \((d-1)^3/48\)
+or greater from minimum degree \(d\ge3\). Diestel's ball contraction gives
+minimum degree \(d(d-1)\), and his exercise asks for the girth-eleven chromatic
+bound at large chromatic number \cite[Lemma~7.2.5 and Ch.~7, Ex.~32]{Diestel}.
+Asymptotic density estimates leave a finite range unspecified. Theorem~\ref{thm:eleven}
+covers that range and lowers the 2003 sufficient threshold by eight.
+
+For the equality cases, an odd cycle contracts to a triangle and all its minors
+have maximum degree at most two. Thus \(h=3,\ \dg=2\) on these cycles, while
+\(h=2,\ \dg=1\) on forests containing an edge.
+
+\step{From degeneracy to coloring}
+In a correspondence assignment each edge carries a matching between the lists at
+its ends \cite{DP18}. In the painting game each turn offers a fresh color to a
+marked set of uncolored vertices. Painter colors an independent subset and must
+color each vertex by its \(d\)-th offer \cite{Schauz}. Identical lists recover ordinary coloring, equal-name
+matchings model lists, and offering the names of a list assignment one at a time
+gives a painting instance. With \(d=\dg(G)+1\), the two greedy rules below imply
+\[
+ \chi(G)\le\chi_\ell(G)\le\chi_P(G)\le d,\qquad
+ \chi_\ell(G)\le\chi_{\DP}(G)\le d .
+\]
+
+\begin{proof}
+Reverse a minimum-degree deletion order. Each vertex has fewer than \(d\) earlier neighbors.\\
+Color in this order. Each earlier neighbor forbids at most one correspondence color.\\
+On each offer, take a greedy independent set of marked vertices in the same order.\\
+Each skip permanently colors an earlier neighbor, so fewer than \(d\) skips are possible.
+\end{proof}
+
+The four-cycle illustrates the distinction between the last two parameters.
+Orient it cyclically. In any marked set one can color an independent subset
+that contains the successor of every skipped vertex. On the whole cycle take
+alternate vertices, and on each marked path work backwards from its end.
+Each vertex is skipped at most once. Hence \(\chi_P(C_4)=2\). For two
+correspondence colors, matching equal labels on three edges forces alternation
+along the path. Matching opposite labels on the fourth edge forbids both
+possibilities, so \(\chi_{\DP}(C_4)=3\).
+
+\subsection{What a radius-two contraction preserves}
+A contraction can lose edges twice, first within its branch sets and then when
+parallel edges are suppressed. Girth controls both losses. Randomly locating the
+centers lets the size of a ball enter the resulting density estimate.
+\begin{lemma}\label{lem:ball}
+Suppose a nonempty graph has minimum degree at least \(d>2\), girth greater
+than \(4r+2\), and minor density cap \(D\). If every closed radius-\(r\) ball has
+at least \(b\) vertices, then for \(0<p<1\),
+\begin{equation}\label{eq:ball}
+ d-2\le (D-2)\{p+(1-p)^b\}.
+\end{equation}
+One may take \(b=1+d\) for \(r=1\) and \(b=1+d^2\) for \(r=2\).
+\end{lemma}
+\begin{proof}
+Select each vertex as a root independently with probability \(p\). Within distance
+\(r\) of a root, assign each vertex to its closest root, resolving ties by a fixed
+order on roots. Leave every uncovered vertex in a singleton part. A predecessor on
+a shortest path to the assigned root has the same assignment, since a better root
+there would be better at the starting vertex. Each part has a spanning tree of
+radius at most \(r\). An extra internal edge would close a cycle of length at most
+\(2r+1\). Two distinct edges between the same parts, with the two tree paths
+between their ends, would give a simple cycle of length at most \(4r+2\).
+Simplicity permits at most one of the paths to have length zero.
+
+With \(n\) vertices, \(m\) edges and \(u\) parts, the quotient therefore has
+exactly \(m-n+u\) edges. Thus \(n(d-2)\le (D-2)u\).
+The expected number of parts is at most \(n(p+(1-p)^b)\). This proves
+\eqref{eq:ball}. For radius two the \(d\) first neighbors each contribute at least
+\(d-1\) distinct second neighbors, by the absence of triangles and quadrangles.
+On \(C_{4r+2}\), roots at the midpoints of two consecutive paths of \(2r+1\) vertices
+give precisely these two parts. Their two crossing edges coalesce. Thus the girth
+cutoff for losslessness is sharp.
+\end{proof}
+
+We record a short dense-graph estimate for the single value \(H=13\) and for later
+use. A packet below is a set of positions in a uniformly random ordering.
+\begin{lemma}[Packet lemma]\label{lem:packet}
+Let an \(n\)-vertex graph have minimum degree at least \(e\), put \(b_0=n-1-e\)
+and \(P_u=\prod_{j=1}^{u-1}\min\{1,b_0/(n-j)\}\). If \(r\ge2\), \(a\ge1\),
+\(ar\le n\), and
+\begin{equation}\label{eq:packet}
+ r\{1-(2^{a-1}-1)P_a\}-\binom r2P_{2a}>H,
+\end{equation}
+then the graph contains a \(K_{H+1}\) minor.
+\end{lemma}
+\begin{proof}
+For a tree on \(u\) distinct positions, expose its vertices parent first.
+At step \(j\) at most \(b_0\) of the \(n-j\) choices miss the parent, so the
+probability that all its edges are absent is at most \(P_u\).
+Take \(r\) disjoint packets of size \(a\). For each of the \(2^{a-1}-1\) nontrivial
+unordered cuts of a packet fix a spanning tree across the cut. Disconnection entails
+the absence of one of these trees. For a pair of packets, failure to touch entails
+the absence of a fixed spanning tree across the pair. Discard disconnected packets
+and at most one endpoint per missing contact. The left side of \eqref{eq:packet}
+bounds the expected number remaining from below. In some ordering more than \(H\)
+connected packets remain and all touch.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:eleven}}
+Fix \(h(G)\le H\) and suppose that a nonempty subgraph has minimum degree at least
+\(H\). When \(H=1,2\), edgelessness and acyclicity, respectively, immediately
+exclude such a subgraph. For the other cases put \(d=H\) and \(b=1+H^2\) in
+\eqref{eq:ball}.
+
+\step{Small complete minors}
+If average degree \(a\), a positive integer, forces \(K_t\), then \(2a\) forces
+\(K_{t+1}\). Choose a nonempty minor of minimum order with \(m\ge an\).
+Contracting an edge with fewer than \(a\) common neighbors loses at most \(a\)
+edges, contradicting minimality. The neighborhood of any nonisolated vertex has
+minimum degree at least \(a\) and hence a \(K_t\) minor. Appending the vertex
+proves the assertion. Since \(m\ge n\) forces a cycle and a \(K_3\) minor, the
+average degrees at \(H=3,4\) are strictly below \(4,8\), respectively.
+In each case \eqref{eq:ball} fails at \(p=1/4\).
+
+Song and Thomas \cite{ST} showed that a \(K_9\)-minor-free graph on \(n\ge9\)
+vertices with at least \(7n-27\) edges is \(K_{2,2,2,3,3}\) or a
+\((K_{1,2,2,2,2,2},6)\)-cockade. The first graph has 57 edges on 12 vertices.
+The cockade starts with 50 edges on 11 vertices, and a sum along a six-clique
+subtracts 15 edges and six vertices. Both exceptions have exactly \(7n-27\) edges.
+For \(n<9\), \(\binom n2<7n\). Hence every nonempty such graph has average
+degree less than 14. For \(5\le H\le8\) use \(D=14\) and \(p=1/6\).
+Here \(p+(1-p)^b\le1/6+(5/6)^{26}<1/5\), contradicting \eqref{eq:ball}.
+
+Doubling from 14 gives \(D=28,56,112,224\) at \(H=9,10,11,12\).
+The four integer-power comparisons are
+\[
+ (H-2)30^{1+H^2}>
+ (14\cdot2^{H-8}-2)\{30^{H^2}+29^{1+H^2}\}.
+\]
+These are precisely the contradictions in \eqref{eq:ball} at \(p=1/30\).
+
+\step{Fourteen branches}
+At average degree 300, Reed and Wood \cite[Lemma~2.5]{RW} with \(k=75\)
+give a \(K_{75}\) minor or a minor of order \(76\le n\le300\) and minimum
+degree \(e\ge\max(75,0.6518n)\).
+For \(76\le n\le99\) every factor of \(P_6\) is at most
+\((n-76)/(n-5)\le23/94<1/4\). For \(n\ge100\) it is at most
+\(0.35n/(n-5)\le7/19<37/100\). Take triples in Lemma~\ref{lem:packet}. The two
+respective lower bounds are
+\[
+ 25(1-3/16)-300/4^5>13,\qquad
+ 33(1-3(37/100)^2)-528(37/100)^5>13 .
+\]
+Thus \(D=300\) is a cap at \(H=13\), whereas at \(p=3/100\) inequality
+\eqref{eq:ball} fails since \(298(3/100+(97/100)^{170})<11\).
+
+\step{The remaining values}
+For \(H\ge14\) take \(p=1/(3H)\). Then \((1-p)^b\le e^{-H/3}\).
+The exponential series through degree 15 gives \(e^{14/3}>105\), and
+\(H e^{-H/3}\) decreases for \(H>3\). Consequently \(H(p+(1-p)^b)<7/15\).
+Inequality \eqref{eq:ball} would require \(D>2+(15/7)H(H-2)\).
+For every target on \(t\) vertices and \(q\) edges, Reed and Wood
+\cite[Proposition~4.4]{RW} give the forcing average degree \(7.477t+(19/8)q\).
+For the target \(K_{H+1}\) this permits the cap
+\[
+ D_* =7.477(H+1)+(19/8)\binom{H+1}{2}.
+\]
+At \(H=14\) it is \(361.53<362=2+(15/7)14\cdot12\).
+The ratio \((D_*-2)/(H(H-2))\) decreases thereafter, being the sum of
+\((7.477+5.477/H)/(H-2)\) and \((19/16)(H+1)/(H-2)\).
+This excludes the proposed subgraph. Taking \(H=h(G)\) proves the theorem.
+\hfill\(\square\)
+
+\step{An alternative to the \(K_9\) extremal input}
+The proof above is independent of both appendices. For a proof also independent
+of the computer-assisted lemma in \cite{ST}, only \(5\le H\le12\) need a
+substitute. Mader's \(K_7\) extremal theorem \cite{Mader} gives \(m\le5n-15\)
+for \(n\ge7\) without a \(K_7\) minor, hence a cap of 10 for \(H=5,6\).
+Average degree 18 forces \(K_8\). Indeed, choose a smallest nonempty minor
+with \(m\ge9n\), trim it to \(9n\) edges, and contract as in the doubling
+argument. Each edge has at least nine common neighbors. There are no isolated
+vertices by minimality, so a vertex of degree \(t\le18\) has a neighborhood with
+\(t\ge10\) vertices and at least \(9t/2>5t-15\) edges. Mader's theorem supplies
+seven branches there. Doubling now gives caps \(18,36,72,144\) for \(H=7,8,9,10\).
+
+Average degree 192 already forces \(K_{13}\). Apply \cite[Lemma~2.5]{RW} with
+\(k=48\). In the dense alternative \(n\ge49\) and
+\(b_0\le\min(n-49,0.3482n-1)\). For \(49\le n\le65\) use \(24\) pairs in
+\eqref{eq:packet}. Each factor is at most \(16/62<0.26\). For \(n\ge66\)
+use \(22\) triples with factors at most \(0.36\). Indeed, use \(n-49\) for
+\(n=66,67\), and \(0.3482n-1\le0.36(n-5)\) for \(n\ge68\). The respective
+bounds \(24(1-0.26)-276(0.26)^3\) and \(22(1-3(0.36)^2)-231(0.36)^5\)
+both exceed 12. Finally, for \(H=5,\ldots,12\) in order, \eqref{eq:ball} fails
+with the caps just obtained and
+\(1/p=6,6,6,12,20,22,25,30\), respectively. This supplies a second
+table-independent proof using only analytic inputs.
+
+\section{Short cycles, codegrees and star contractions}\label{sec:stars}
+A bound on the number of common neighbors permits short cycles while limiting the
+multiplicity of some contacts between branch sets. We exclude \(K_{2,s+1}\) as a
+subgraph, so extra edges within either shore are allowed. Equivalently, distinct
+vertices have at most \(s\) common neighbors. The next two theorems hold without
+a restriction on the number of vertices.
+
+\begin{theorem}\label{thm:girth}
+Let \(G\ne\varnothing\) and \(h(G)\le H\). Each hypothesis in the left column
+implies both bounds on its row.
+\[
+\begin{array}{l@{\qquad}l@{\qquad}l}
+\toprule
+\text{Hypothesis}&\text{Degeneracy}&\text{Coloring}\\
+\midrule
+\text{girth at least seven}&\dg(G)\le2H-1&\cmax(G)\le2H\\
+\text{girth at least six}&\dg(G)\le6H-2&\cmax(G)\le6H-1<6H\\
+\text{girth at least five}&\dg(G)\le\ceil{31H/5}-2&\cmax(G)<31H/5\\
+C_4\text{-free}&\dg(G)\le\ceil{19H/3}-2&\cmax(G)<19H/3\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+K\"uhn and Osthus obtained superlinear growth of
+complete minors for fixed forbidden complete bipartite subgraphs at sufficiently
+large average degree \cite{KO05}. Krivelevich and Sudakov \cite{KS} give, in
+particular, a minor of average degree \(\Omega_s(d^{3/2})\) in a
+\(K_{2,s+1}\)-free graph of average degree \(d\), for fixed \(s\).
+The classical complete-minor density estimate then bounds degeneracy by
+\(O_s(H^{2/3}(\ln(2H))^{1/3})\). Our question concerns the numerical
+coefficient at every \(H\) and the dependence of the cutoff on \(s\).
+
+\begin{samepage}
+\begin{theorem}\label{thm:codegree}
+Let \(G\ne\varnothing\) be \(K_{2,s+1}\)-free, where \(s\ge1\) is integral, and
+let \(h(G)\le H\). The coefficients in the table satisfy
+\(\dg(G)\le\ceil{c_sH}-2\) and \(\cmax(G)<c_sH\).
+\[
+\begin{array}{c@{\quad}cccc}
+s&1&2&3&4,5,6\\
+\midrule
+c_s&19/3&35/4&37/4&99/10 .
+\end{array}
+\]
+For every \(s\), if \(H\ge2^{80}s^4\) then \(\dg(G)\le H-1\) and \(\cmax(G)\le H\).
+For all \(H\ge1\), \(\dg(G)<(650+32\log_2 s)H\) and
+\(\cmax(G)\le(650+32\log_2 s)H\).
+\end{theorem}
+\end{samepage}
+
+In both theorems \(H\) may be taken to be \(h(G)\), with the indicated cutoff in
+the coefficient-one assertion.
+
+\subsection{Contacts through a single leaf}
+In this and the next subsection start from a nonempty subgraph of minimum degree
+at least an integer \(d\ge1\), with codegree at most \(s\) and minor density cap
+\(D\). The cap continues to apply after contraction.
+\begin{lemma}\label{lem:shore}
+For \(0<p<1\), integer \(b\ge2\), \(X\sim\mathrm{Bin}(d,p)\),
+\(z=(1-2/b)^s\) and \(\eta=b(1-z)/(2s)\), one has
+\begin{equation}\label{eq:shore}
+ D\ge S(d,s,p,b):=
+ \frac{2(1-p)}p\,\eta\,\E[(X-1)\mathbf1_{\{X\ge b\}}]+pdz .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Mark vertices red independently with probability \(p\). A blue vertex with
+\(j\ge b\) red neighbors joins a uniform one, independently of the other choices
+given the marks. Delete the other blue vertices and contract the stars.
+Each joining vertex proposes \(j-1\) unordered pairs of roots. Given the marks,
+fix two red roots. At most \(s\) eligible leaves can propose this pair, and each
+does so independently with probability \(x_i=2/j_i\le2/b\).
+Give the candidates independent uniform priorities in \([0,1]\).
+Conditioning on the priority of the first successful candidate gives
+\[
+ \Prob(\text{pair proposed}\mid\text{marks})
+ =\sum_i x_i\int_0^1\prod_{j\ne i}(1-tx_j)\,dt
+ \ \ge\ \sum_i x_i\int_0^1(1-2t/b)^{s-1}\,dt
+ =\eta\sum_i x_i .
+\]
+An original edge between the two roots contributes a further edge whenever all
+candidates fail, with conditional probability at least \(z\). The two counts are
+disjoint. Conditional on a vertex being blue, the number of red neighbors
+stochastically dominates \(X\). The payoff \((j-1)\mathbf1_{\{j\ge b\}}\)
+is nondecreasing. On \(n\) vertices the expected number of proposals is at least
+\(n(1-p)\E[(X-1)\mathbf1_{\{X\ge b\}}]\), and the expected number of original
+red edges is at least \(ndp^2/2\). Twice the number of quotient edges is at most
+\(D\) times the number of roots in every outcome, including the empty one.
+Taking expectations and dividing by \(pn\) proves \eqref{eq:shore}.
+\end{proof}
+
+\subsection{Contacts between two assigned leaves}
+A high-degree root can send many of its blue neighbors towards the same second
+root. Counting all edges between leaves would charge that root pair repeatedly.
+We first bound the number of edges incident with very high-degree vertices, then
+limit the probability of each prescribed assignment. An edge representing a
+pair in \(T\) ways receives weight \(1/T\).
+
+\begin{samepage}
+\begin{lemma}\label{lem:blue}
+Choose \(\gamma>1/2\) and \(0<\alpha,p<1\). Put
+\[
+ \Delta=\max\{d,\gamma sD\},\quad A=\frac{\Delta}{\Delta-sD/2},\quad
+ \ell=\alpha d,\quad w=d-A-\frac{2\ell A}{d-\ell},\quad
+ f=\frac1\ell+\frac1{2\sqrt{p\ell}} .
+\]
+With \(\pos{x}=\max(x,0)\), the second contraction gives
+\begin{equation}\label{eq:blue}
+ D\ge B(d,s,D,\gamma,\alpha,p):=
+ \frac{\pos{w}(1-p)^2\pos{1-2f-s/(p\ell)^2}}
+ {p\{1+2(s-1)/(p\ell)+s\Delta/(p\ell)^2\}} .
+\end{equation}
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Delete an edge whenever both ends have degree exceeding \(d\). Minimum degree
+stays at least \(d\), and vertices of degree greater than \(d\) eventually form an
+independent set. Let \(U\) consist of the vertices of degree greater than
+\(\Delta\), and \(L=V\setminus U\). Since \(U\) is independent and \(d>0\),
+\(L\ne\varnothing\). In a preliminary minor, each vertex of \(L\) adjacent to
+\(U\) joins one neighbor in \(U\). Its remaining incidences with \(U\) give pairs,
+at most \(s\) occurrences per pair. Delete unused vertices. We obtain
+\[
+ \Delta|U|\le e(U,L)\le |L|+sD|U|/2,\qquad e(U,L)\le A|L|.
+\]
+This bounds the loss on returning to the original graph and restricting to \(L\).
+
+In \(G[L]\) call a vertex good if its degree \(q\) is at least \(\ell\).
+The degree sum is at least \((d-A)|L|\). A vertex that is not good has lost
+more than \(d-\ell\) neighbors, so there are at most \(A|L|/(d-\ell)\) such
+vertices. Each meets fewer than \(\ell\) edges in \(G[L]\).
+There are therefore at least \(\pos{w}|L|/2\) good--good edges.
+
+Mark vertices of \(L\) red independently with probability \(p\). For each good
+blue vertex with degree \(q\) in \(L\) and \(j\) red neighbors, assign it to each
+candidate with probability \(1/\max\{j,pq\}\), and leave it unassigned with the
+remaining probability. Make choices independently given the marks, delete all
+unassigned blue vertices, and contract each star. Every specified assignment
+has conditional probability at most \(1/(p\ell)\).
+
+Fix a good edge \(uv\) and condition on both ends being blue.
+For an end of degree \(q\), \(J\sim\mathrm{Bin}(q-1,p)\) counts its red neighbors.
+Put \(\mu=(q-1)p\). Its expected probability of failing to join is at most
+\[
+ \frac{\E\pos{pq-J}}{pq}
+ \le\frac{p+\E\pos{\mu-J}}{pq}
+ \le\frac{p+\sqrt{(q-1)p(1-p)}/2}{pq}\le f .
+\]
+The centered positive and negative parts have equal means, and
+Cauchy--Schwarz bounds their sum by the standard deviation. At most \(s\)
+roots can be shared. Conditional independence of assignments bounds the
+probability of a shared assignment by \(s/(p\ell)^2\). Thus, conditional on the
+two blue marks, the probability of distinct assignments is at least
+\(\pos{1-2f-s/(p\ell)^2}\).
+
+Now fix the marks and distinct assignments \(u\to x,\ v\to y\).
+Let \(T\) count the good blue--blue edges representing the unordered pair
+\(\{x,y\}\), including \(uv\). An alternative sharing \(u\) must use another
+neighbor of \(u\) adjacent to \(y\). There are at most \(s-1\), since \(v\)
+is already one. The same bound applies at \(v\). For disjoint alternatives,
+orient each proposed representation from a blue neighbor \(a\) of \(x\) to a
+blue neighbor of \(y\). There are at most \(\Delta\) choices for \(a\), and
+at most \(s\) possible second ends in \(N(a)\cap N(y)\). Counting both possible
+orientations only increases the bound. Given the fixed information, the remaining
+assignments are independent. Thus
+\[
+ \E[T\mid\text{fixed marks and assignments}]
+ \le 1+\frac{2(s-1)}{p\ell}+\frac{s\Delta}{(p\ell)^2}.
+\]
+Each represented edge contributes \(1/T\), with total exactly one per represented
+pair. Conditional Jensen bounds its expected weight below by the reciprocal of
+this last upper bound. Sum over good edges, including the probability \((1-p)^2\)
+of their blue marks, and compare twice the expected total to \(Dp|L|\).
+This proves \eqref{eq:blue}.
+\end{proof}
+
+\subsection{Three kinds of contact without a quadrangle}
+When \(s=1\), an edge of the quotient can come from an original edge between
+roots, a two-edge path through one leaf, or a three-edge path through two leaves.
+We can count all three in the same random minor.
+\begin{samepage}
+\begin{lemma}\label{lem:mixed}
+Use the parameters of Lemma~\ref{lem:blue} with \(s=1\), \(w>0\), and
+\[
+ u=\frac{1-p/2}{2\sqrt{p\ell}}<1,\quad f_b=1/\ell+u,\quad
+ a_0=\pos{1-2/(p\ell)}.
+\]
+For the classes \(C_4\)-free, girth at least five, and girth at least six,
+respectively, take \((t_3,t_5)=(1,1),(0,1),(0,0)\). Then
+\begin{align}
+D\ \ge\ M={}&p\pos{d-A}\{1-t_3(1-a_0)\}
+       +2(1-p)\pos{w(1-u)-1/p}\notag\\
+ &+\frac{\pos{w}(1-p)^2\pos{1-2f_b-t_3(1/(p\ell^2)+2/\ell)}
+               \{1-t_5(1-a_0)\}}{p(1+\Delta/(p\ell)^2)} .
+ \label{eq:mixed}
+\end{align}
+\end{lemma}
+\end{samepage}
+\begin{proof}
+First count the red--blue contacts contributed by good--good edges in \(L\).
+Given a red end and a blue end of degree \(q\), the latter sees
+\(J=1+\mathrm{Bin}(q-1,p)\) candidates with mean at least \(pq\). The preceding
+variance argument bounds its mean failure probability by \(u\), since
+\(\sqrt{1-p}\le1-p/2\). For two blue ends the mean deficit is \(p\), giving
+failure bound \(f_b\) at each end. In the red--blue case the expected number
+of eligible edges with successful assignment is at least
+\(p(1-p)(1-u)w|L|\). At most one edge per assigned leaf is internal to its star,
+with expected loss at most \((1-p)|L|\). Each remaining two-edge contact is
+distinct, as a pair of roots has at most one common leaf and the leaf chooses
+only one root. Division by \(p|L|/2\) gives the middle term of \eqref{eq:mixed}.
+
+For a good blue--blue edge \(vw\), its at most one common neighbor must be red
+for both ends to choose it. Given the two blue marks, this costs probability
+at most \(p/(p\ell)^2=1/(p\ell^2)\). For assignments \(v\to x,\ w\to y\)
+with \(x\ne y\), exclude also \(v\sim y\) and \(w\sim x\).
+Each costs at most \(p/(p\ell)=1/\ell\), since again a specified common
+neighbor must be red. All three costs vanish if triangles are absent.
+
+Fix distinct assignments passing these exclusions and expose the marks.
+Any remaining common neighbor of \(x,y\) is different from \(v,w\).
+Require that it attach to neither root, an event of conditional probability
+at least \(a_0\), including when the vertex is ineligible. A three-edge
+contact passing this test cannot duplicate a counted two-edge contact.
+At girth at least six the test is automatic, since the two paths would form
+a pentagon. Conditioning on avoidance preserves independence of the other
+assignments, and the restricted vertex cannot represent this pair. The bound
+on conditional multiplicity in Lemma~\ref{lem:blue} is therefore still valid.
+Weight by its reciprocal as before to obtain the last term of \eqref{eq:mixed}.
+
+Finally an original red--red edge cannot duplicate a three-edge contact,
+by \(C_4\)-exclusion. It duplicates a two-edge contact with conditional
+probability at most \(2/(p\ell)\), and only in a triangle.
+There are at least \(\pos{d-A}|L|/2\) original edges in \(L\).
+Counting their surviving contribution yields the first term.
+\end{proof}
+
+\section{Explicit complete-minor density estimates}\label{sec:caps}
+For an interval \(L_0\le H\le U_0\) we need a density cap valid at its
+upper endpoint and a minimum degree specified at its lower endpoint.
+The first task is independent of girth or codegree.
+\begin{theorem}\label{thm:density}
+If \(G\ne\varnothing\) and \(h(G)\le H\le10000\), then
+\(\avg(G)<20H-4\), \(\dg(G)<20H-4\), and \(\cmax(G)<20H\).
+For \(H\le8,\ H=9,\ H=10\) one may use the respective strict average-degree
+thresholds \(14,28,56\). For \(11\le H\le10000\), the appendices give an
+integer \(k\) with \(\avg(G)<4k\le20H-4\).
+\end{theorem}
+
+\step{Dense hosts}
+At average degree \(4k\), Lemma~2.4 of Reed and Wood \cite{RW}, with
+\(c_1=33/10,\ c_2=3/2\), gives a \(K_k\) minor or a minor with the following
+order and minimum degree bounded above and below, respectively, by the entries in one of the pairs
+\begin{equation}\label{eq:hosts}
+ (53k/20,2k),\quad (2k+1,43k/33),\quad (3k/2,k),\quad (47k/20,3k/2).
+\end{equation}
+In each application \(k>U_0\), so it suffices to find \(U_0+1\) branches
+in each of the four dense alternatives. The following refinement of
+Lemma~\ref{lem:packet} is used only for the small caps in the girth estimates.
+
+\begin{lemma}[Peeling a packet]\label{lem:peel}
+In a graph of order \(n\) with at most \(b\) nonneighbors per vertex
+(excluding the vertex itself), suppose \(n>2b\) or \(a=1\).
+For \(1\le a\le n\) there is a connected set with at least \(n-C\) vertices
+in its external neighborhood, where \(P_a\) uses \(b_0=b\) and
+\begin{equation}\label{eq:peel}
+ C=\floor{a+n\binom ba\Big/\binom na+
+              \min\{a-1,(2^{a-1}-1)P_a\}}.
+\end{equation}
+Here \(\binom ba=0\) for \(a>b\).
+\end{lemma}
+\begin{proof}
+Sample \(a\) vertices uniformly. For any fixed vertex to lie outside and miss
+the sample, all sampled vertices must lie among its at most \(b\) nonneighbors.
+The expected number missed this way is at most \(n\binom ba/\binom na\).
+For a sample with \(c\) connected components, exactly \(2^{c-1}-1\) unordered
+nontrivial cuts have no crossing edge. This is at least \(c-1\), and the
+tree exposure in Lemma~\ref{lem:packet} bounds its mean by
+\((2^{a-1}-1)P_a\). Also \(c-1\le a-1\).
+Two nonadjacent vertices have a common neighbor when \(n>2b\), since their
+neighborhoods in the other \(n-2\) vertices have total size at least
+\(2(n-1-b)>n-2\). Join the sample components by at most \(c-1\) additional
+vertices, repeatedly choosing vertices in different components. A singleton
+needs no such choice. Every vertex outside the final branch and its neighborhood
+was outside and missed the sample. The expected total cost in vertices is at
+most the unfloored expression in \eqref{eq:peel}, so some integer cost is at most
+\(C\). In the remaining neighborhood the same upper bound \(b\) on nonneighbors
+persists. Any clique model there gains the removed branch.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:density}]
+For \(H\le10\) use the small thresholds in Section~\ref{sec:eleven}.
+For \(11\le H\le293\), use the rows ending at or before 293 in
+Appendix~\ref{app:a}, each satisfying \(4k\le20L_0-4\).
+For \(294\le H\le10000\), Appendix~\ref{app:b} uses \(k=5L_0-1\).
+The integer tests there apply \eqref{eq:packet} to every allowed order in
+\eqref{eq:hosts}, giving \(\avg(G)<4k\). The same estimate holds in
+every nonempty subgraph. Taking its minimum degree gives the degeneracy
+bound, and the coloring argument gives \(\cmax(G)<20H\). In particular
+\(\cmax(G)<20h(G)\) throughout the stated range.
+\end{proof}
+
+\step{Three smaller thresholds}
+For \((H,k)=(11,29),(12,31),(13,37)\) we claim the cap \(D=4k\).
+For each integer order \(n\) in \eqref{eq:hosts}, first test
+\eqref{eq:packet} as in Appendix~\ref{app:a} with both bin endpoints equal
+to \(n\). If it fails, set \(b=n-1-\ceil e\). At positive residual order
+\(v\), one branch is always available, and nine are available if
+\(v\ge9\) and \(v(v-1-b)>14v-54\), by \cite{ST}. If these plus the
+previously removed branches exceed \(H\), the test succeeds. Otherwise
+minimize \eqref{eq:peel} at \(n=v\) over \(1\le a\le\min(12,v)\), allowing
+only \(a=1\) if \(v\le2b\). Replace \(v\) by \(v-C\) and count one removed
+branch if \(v-C>0\). When more vertices survive, restrict to any \(v-C\) of
+them. Each step is justified by Lemma~\ref{lem:peel}.
+The exact counts of orders and of orders requiring peeling are reported in
+Appendix~\ref{app:a}.
+
+\subsection{A cap above the finite ranges}\label{sec:dyadic}
+For \(2^{15+j}\le H<2^{16+j}\), \(j\ge0\) integral, let \(a=8+j\),
+\(k=2aH\), and \(D=4k\). We claim that
+\begin{equation}\label{eq:dyadic}
+  \avg(G)<D=(64+8j)H\qquad(h(G)\le H,\quad G\ne\varnothing).
+\end{equation}
+Otherwise Lemma~2.5 of \cite{RW} supplies \(K_k\) or a minor on
+\(n\ge k+1\) vertices of minimum degree at least \(0.6518n\).
+Use \(r=2H\) packets of size \(a\). Since \(2a/n\le1/H\), each factor of
+\(P_{2a}\) is at most \(0.35/(1-1/H)<0.36\).
+The disconnection loss per packet is at most
+\((0.72)^{a-1}\le(0.72)^7<0.101\). The noncontact loss divided by \(H\)
+is less than \(2H(0.36)^{2a-1}\), bounded above by
+\(2^{17}(0.36)^{15}<0.03\) on the first interval, with ratio
+\(2(0.36)^2<1\) thereafter. More than \(H\) branches survive in expectation.
+This proves \eqref{eq:dyadic}.
+
+\section{From density thresholds to degeneracy}\label{sec:consequences}
+\step{Finite ranges for the strict inequalities}
+To prove \(\cmax(G)<cH\) on \(L_0\le H\le U_0\), it suffices to exclude
+minimum degree \(d=\ceil{cL_0}-1\) in every nonempty subgraph. Indeed,
+\(\dg(G)\le d-1\) then gives \(\cmax(G)\le d<cH\). One can exclude \(d\)
+by \(d>D\), or by exhibiting a right side of \eqref{eq:shore}, \eqref{eq:blue},
+or \eqref{eq:mixed} greater than the common cap \(D\).
+Every application uses the fixed integer \(d\) at the left endpoint, regardless
+of how the expressions vary with \(d\).
+
+For the four preliminary codegree coefficients \(8,35/4,37/4,99/10\), the
+45 rows of Appendix~\ref{app:a} supply all witnesses for \(11\le H\le32767\).
+For the three girth coefficients \(19/3,31/5,6\), the same intervals use
+\eqref{eq:mixed}, with the three smaller caps above at \(H=11,12,13\).
+For \(L_0<31\) take \((\gamma,\alpha,p)=(1,3/4,9/50)\).
+On each later interval take these parameters from the first witness column.
+The appendix gives the exact rational comparisons. For \(H=1,2\) use
+edgeless graphs and forests. For \(3\le H\le8\) all the proposed values of
+\(d\) exceed 14. At \(H=9,10\) the preliminary codegree thresholds exceed 56.
+For the three girth coefficients, \(d\ge53\) and \eqref{eq:shore} with
+\(s=1,\ p=1/4,\ b=2\) gives \(D\ge(3/2)(d-4)>56\).
+
+\step{Large \(H\) with bounded codegree}
+In \eqref{eq:blue} set \(\gamma=1\), \(\ell=4d/5\),
+\(p=s\sqrt D/\ell\), where \(D\) is from \eqref{eq:dyadic}.
+We may assume \(d\le D\). Then \(\Delta=sD,\ A=2,\ w=d-18\).
+In the four preliminary columns, \(d=\ceil{c_sH}-1\), using \(c_1=8\)
+at this stage. Here \(d\ge7H\), and \(d\ge9H\) for \(s=6\).
+In the three girth columns \(s=1,\ d\ge5H\). The inequality \(p<1/16\) follows by using \((64+8j)/2^{15+j}\le64/32768\) in \(p=5s\sqrt D/(4d)\).
+Further, \(p\ell=s\sqrt D>100,\ f<0.051,\ s/(p\ell)^2<0.001\),
+and \(w\ge0.99d\). The denominator in braces in \eqref{eq:blue} is at most
+\(2+2/\sqrt D<2.02\). Since
+\(0.99(15/16)^2(0.897)/2.02>1/3\), we have obtained
+\begin{equation}\label{eq:tailB}
+ B>\frac{d}{3p}=\frac{4d^2}{15s\sqrt D}.
+\end{equation}
+Now \(D^{3/2}/H^2\le 64^{3/2}/\sqrt{32768}<2.83\), since the successive
+upper bounds have squared ratio at most \((9/8)^3/2<1\).
+For \(s\le3\) use \(3(2.83)<4\cdot7^2/15\), for \(s=6\) use
+\(6(2.83)<4\cdot9^2/15\), and for the girth columns use \(2.83<4\cdot5^2/15\).
+In each case \(B>D\). A bound for codegree at most six also holds for codegree
+at most four or five.
+
+\step{An arbitrary codegree bound}
+When \(H\ge2^{80}s^4\), take \(d=H\) and \(x=\log_2 H\). Since
+\(D\le8H\log_2 H\) and \(s\le2^{x/4-20}\),
+\[
+ \frac{sD^{3/2}}{H^2}\le(8x)^{3/2}2^{-x/4-20}<\frac1{32}.
+\]
+At \(x=80\) this follows from \(32^2\,640^3<2^{80}\). The logarithmic
+derivative \(3/(2x)-(\ln2)/4\) is negative thereafter. Thus
+\(p=(5/4)(sD^{3/2}/H^2)(H/D)<1/16\). The remaining estimates leading to
+\eqref{eq:tailB} still hold and give \(B>D\). This proves the exact cutoff.
+Below it, the finite caps give \(D<40H\) through \(H=32767\) (with the small
+cases handled above). Beyond that range \(D\le8H\log_2 H<
+(640+32\log_2s)H\). Greedy deletion gives \(\cmax(G)\le\dg(G)+1\le D+1\).
+This proves the uniform bounds in Theorem~\ref{thm:codegree}.
+
+\step{Girth seven}
+To finish Theorem~\ref{thm:girth} we exclude minimum degree \(d=2H\)
+by \eqref{eq:ball} with \(r=1,\ b=2H+1\). The cases \(H=1,2\) were
+settled above. For \(3\le H\le8\) use \(p=1/4\), with caps \(4,8\) at
+\(H=3,4\) and 14 thereafter. At \(H=5\), for instance,
+\(8>12(1/4+(3/4)^{11})\), and the margin grows through \(H=8\).
+For \(9\le H\le31\) use \(p=1/8\). In increasing order of \(H\), the caps
+at \(9,\ldots,13\) are \(28,56,116,124,148\), and those at \(14,\ldots,31\) are
+\[
+ 176,192,204,236,236,264,264,292,292,324,324,356,356,388,388,428,428,460 .
+\]
+Directly \(2H-2>(D-2)(1/8+(7/8)^{2H+1})\) in each case.
+For \(32\le H\le10000\) use Theorem~\ref{thm:density} and \(p=1/12\).
+Since \((11/12)^{65}<1/150\), we have \(p+(1-p)^{2H+1}<0.09\), whereas
+\(2H-2>0.09(20H)\).
+
+For \(H>10000\) take \(p=1/\sqrt d\). Then \((1-p)^{d+1}\le
+e^{-\sqrt d}\le1/\sqrt d\), so \eqref{eq:ball} requires
+\(D/H>(1-1/H)\sqrt{2H}\).
+This exceeds 40 through 32767 and exceeds \(64+8j\) on every subsequent
+dyadic interval. At the first left endpoint \(0.99\sqrt{2\cdot32768}>64\),
+and \(\sqrt2>9/8\) bounds the relative growth needed at each next one.
+This completes the proofs of Theorems~\ref{thm:girth} and \ref{thm:codegree}.
+
+\begin{corollary}\label{cor:largecodegree}
+Suppose \(H\ge32768\), \(h(F)\le H\), \(\delta(F)\ge d\ge H\), and \(D\ge32768\)
+is any minor density cap for \(F\ne\varnothing\). Some pair of vertices has
+more than \(d^2/(32D^{3/2})\) common neighbors.
+\end{corollary}
+\begin{proof}
+The maximum codegree \(s\) is positive, since a vertex has two neighbors.
+If \(sD^{3/2}\le d^2/32\), then \(d\le D\) gives
+\(p=5s\sqrt D/(4d)\le5d/(128D)<1/16\). With \(d,D\ge32768\), the estimates
+for \(f,w\) and the denominator of \eqref{eq:blue} used in \eqref{eq:tailB}
+hold for this cap as well. Thus \(D\ge B>4d^2/(15s\sqrt D)>D\).
+\end{proof}
+In a \(k\)-vertex-critical graph one can take \(d=k-1\) when \(k-1\ge H\).
+The classical cap \(D=O(H\sqrt{\ln(2H)})\) then forces
+\(\Omega(\sqrt H/(\ln(2H))^{3/4})\) common neighbors in the original graph.
+
+\section{The rank of the short-cycle space}\label{sec:rank}
+There is a deterministic way to account for the very edges that the girth
+assumption saved in Lemma~\ref{lem:ball}. For example, when two trees send
+several edges to each other, keep one as a representative. Each further edge
+then describes a cycle and has a coordinate that no other such cycle uses.
+This turns the cost of simplifying the minor into a lower bound on rank.
+
+For a graph \(J\), let \(\rho_{10}(J)\) be the dimension over \(\F_2\) of the
+span in \(\F_2^{E(J)}\) of the edge-incidence vectors of simple cycles of length
+at most ten. For nonempty \(G\) define
+\[
+ s_{10}(G)=\max_{\varnothing\ne U\subseteq V(G)}
+             \frac{\rho_{10}(G[U])}{|U|}.
+\]
+A \(k\)-vertex-critical graph has chromatic number \(k\) and deleting any vertex
+lowers that number.
+
+\begin{theorem}\label{thm:rank}
+If \(\chi(G)=k\ge1,\ h(G)\le H\), and \(D_H\ge2\) caps the average degree of
+every nonempty minor of \(G\), there is an induced \(k\)-vertex-critical \(F\)
+such that
+\begin{equation}\label{eq:rank}
+ \frac{2\rho_{10}(F)}{|V(F)|}\ge k-3-\frac{D_H-2}{k}.
+ \qquad\text{In particular}\qquad
+ k(k-3-2s_{10}(G))\le D_H-2 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Choose an inclusion-minimal induced \(F\) of chromatic number \(k\).
+Then \(\delta(F)\ge k-1\), since a vertex of smaller degree could be restored
+to a \((k-1)\)-coloring. Write \(N=|V(F)|,\ m=|E(F)|\).
+Choose a maximal set of centers pairwise at distance at least three
+(distance between components is infinite). Their closed one-balls are
+disjoint and each contains at least \(k\) vertices. Every vertex lies
+within distance two of a center. Assign to nearest centers with consistent
+ties as in Lemma~\ref{lem:ball}. Each part contains its center's one-ball
+and has a spanning tree of depth at most two. There are \(p\le N/k\) parts.
+
+Contract the trees and choose one edge for each adjacency in the simple
+minor \(Q\). There are \(L=m-(N-p)-|E(Q)|\) further edges. An internal
+one together with its tree path is a simple cycle of length at most five.
+A further crossing edge, the representative for its pair of parts, and the
+two internal tree paths give a simple cycle of length at most ten. At most
+one path has length zero. Projecting these cycle vectors onto the \(L\)
+further edges gives the \(L\) unit vectors, so \(L\le\rho_{10}(F)\).
+Since \(2m\ge(k-1)N\), \(2|E(Q)|\le D_Hp\), and \(D_H\ge2\),
+\[
+ 2L\ge(k-3)N-(D_H-2)p\ge\{k-3-(D_H-2)/k\}N .
+\]
+This proves both assertions, also for the single vertex at \(k=1\).
+\end{proof}
+The same extension step gives \(\delta(F)\ge k-1\) in a minimal uncolorable
+instance with lists or correspondence lists of size \(k-1\).
+Each neighbor forbids at most one choice in the fixed instance.
+
+\subsection{Explicit chromatic consequences}
+Delcourt and Postle \cite[Theorem~4.3]{DelPost} state the explicit form of
+Kostochka's estimate in terms of \(d(G)=|E(G)|/|V(G)|\).
+At \(d(G)\ge30t\sqrt{\ln t}\) they obtain a \(K_t\) minor for \(t\ge2\).
+Thus average degree is strictly below \(60t\sqrt{\ln t}\) in its absence,
+and \(60(H+1)\sqrt{\ln(H+1)}\) is an admissible \(D_H\).
+For \(H\le8\) one may also take \(D_H=\max(2,2^H)\), by the elementary
+doubling argument of Section~\ref{sec:eleven} (or directly for \(H=1\)).
+For a short proof of the asymptotic density theorem see \cite{AKS}.
+
+\begin{corollary}\label{cor:gates}
+For every nonempty \(G\), integer \(H\ge h(G)\), and real \(T\ge10\),
+\[
+ s_{10}(G)\le(T/2-1)H\quad\Longrightarrow\quad \chi(G)<TH.
+\]
+In particular \(s_{10}(G)\le4h(G)\) suffices for \(\chi(G)<10h(G)\), and
+\(s_{10}(G)\le9h(G)\) suffices for \(\chi(G)<20h(G)\).
+If \(H\ge256\) and \(s_{10}(G)\le H/2\), then \(\chi(G)\le2H\).
+\end{corollary}
+\begin{proof}
+At \(H=1\) the graph is edgeless. Otherwise \(k\ge TH\)
+would imply \(k(k-3-2s_{10})\ge10H(2H-3)\).
+At \(H=2,\ldots,8\), \(2^H\le4H^2\le10H(2H-3)\), contradicting
+\eqref{eq:rank}. For \(H\ge9\), \(\ln(H+1)\le H/3\), by checking 9 and
+differentiating. Using \(H+1\le10H/9\) and \(60/\sqrt3<36\) gives
+\(D_H<40H\sqrt H\). But \(2H-3\ge5H/3\), and \(50H^2/3>40H\sqrt H\)
+on this range. This proves the first assertion.
+
+For \(H\ge256\), similarly \(\ln(H+1)\le H/16\), so
+\(D_H\le15(H+1)\sqrt H\). Also \(H-2>15\sqrt H\), since
+\(\sqrt H(\sqrt H-15)\ge16\). At \(k_0=2H+1\),
+\(k_0(k_0-3-H)=(2H+1)(H-2)>D_H\).
+The function \(x-3-(D_H-2)/x\) is increasing for \(x>0\).
+Inequality \eqref{eq:rank} thus excludes \(k\ge k_0\) if \(2s_{10}\le H\).
+\end{proof}
+
+Solving the quadratic with \(a=3+2s_{10}(G)\) gives the useful bound
+\begin{equation}\label{eq:quadratic}
+ \chi(G)\le\frac{a+\sqrt{a^2+4(D_H-2)}}2
+       \le a+\sqrt{D_H-2}.
+\end{equation}
+In particular, writing \(h=h(G)\), this is at most
+\(3+2s_{10}(G)+O(\sqrt h\,(\ln(2h))^{1/4})\).
+
+\step{Duplicate neighborhoods and independent blow-ups}
+If distinct vertices satisfy \(N(u)\subseteq N(v)\), then \(u,v\) are
+nonadjacent and \(u\) can copy the color of \(v\) after deletion.
+Consequently \(\chi(G-u)=\chi(G)\) and \(h(G-u)\le h(G)\).
+Every sequence of such deletions lifts colorings at zero additional cost.
+More generally, if one colors a set of vertices in the remaining graph
+with \(b\) colors and its nonempty complement induces \(J\), disjoint palettes
+and \eqref{eq:quadratic} use at most
+\(b+\floor{(a_J+\sqrt{a_J^2+4(D_H-2)})/2}\) colors, where
+\(a_J=3+2s_{10}(J)\).
+
+Replace each vertex of a graph \(X\) of girth at least eleven by a nonempty
+independent set of arbitrary size, joining the fibers of adjacent vertices
+completely. Deleting all but one vertex of each fiber leaves an induced copy
+of \(X\), with \(s_{10}(X)=0\). The blow-up \(G\) therefore satisfies
+\[
+ \chi(G)=\chi(X)=O\bigl(\sqrt{h(G)}\,(\ln(2h(G)))^{1/4}\bigr).
+\]
+Allowing an empty fiber first deletes its base vertex. Even the blow-ups of
+one fixed edge can have arbitrarily many quadrangles through each edge.
+The chromatic equality here uses ordinary color names.
+
+\step{Bipartite limits}
+For \(K_{a,b}\) with \(a,b\ge1\), fix one vertex on each shore. Each cross-edge
+between two other vertices has a private quadrangle through the fixed pair.
+Removing these \((a-1)(b-1)\) edges leaves a tree. Thus
+\(\rho_{10}(K_{a,b})=(a-1)(b-1)\), and there are no odd cycles. Its Hadwiger number is \(1+\min(a,b)\). The smaller shore
+is a vertex cover, and, when \(a\le b\), \(a-1\) disjoint matched edges plus
+two adjacent remaining singleton vertices realize \(K_{a+1}\).
+
+There are even bipartite graphs with \(s_{10}>4h\).
+Set \(H=2^{20000}\), and use two shores of size \(N=20H\), with independent
+edge probability \(7/8\). At each vertex, \(X=\deg(v)\) satisfies
+\(\E 2^{-X}=(9/16)^N\). By Markov's inequality
+\(\Prob(X<3N/4)\le[8(9/16)^4]^{N/4}\le(7/8)^{N/4}\).
+The union bound over \(40H\) vertices is less than \(1/4\), since
+\((7/8)^8<1/2\) and \(5H/8>20010\).
+
+For a possible \(K_{H+1}\) model, assign vertices to labeled branches or to an
+unused class in at most \((H+2)^{40H}\) ways. In any assignment to nonempty
+branches, at least half the branches have size at most 80. There are at least
+\(H^2/16\) pairs of these small branches. Each pair lacks a contact with
+probability at least \(8^{-80^2}=2^{-19200}\), independently across pairs because the edge variables
+are disjoint for different pairs. Thus the probability of any model is at most
+\((H+2)^{40H}\exp(-2^{-19200}H^2/16)<1/4\), since
+\(\ln(H+2)<20001\) and \(2^{796}>40\cdot20001+2\).
+The lexicographically first graph satisfying both conditions has \(h\le H\)
+and \(\delta\ge15H\). Two vertices on one shore have a common neighbor, so
+opposite-shore vertices are at distance at most three. A breadth-first spanning
+tree has depth at most three. Each nontree edge gives a private fundamental
+cycle of length at most seven. Hence, writing \(n,m\) for its order and size,
+\(s_{10}\ge(m-n+1)/n>15H/2-1>4h\), while \(\chi=2\).
+
+\section{Independent short odd cycles in critical graphs}\label{sec:odd}
+Write \(r_b^{\mathrm{odd}}(F)\) for the dimension of the span in
+\(\F_2^{E(F)}\) of the simple odd cycles of length at most \(b\).
+Parity of size is a single linear functional on the cycle space. A large family
+of linearly independent cycle vectors can all have odd size.
+For instance, take a bipartite graph with shores \(L,R\), add vertices
+\(x,z,y\), all edges \(xL,yR\), and the path \(xzy\).
+Each edge \(lr\) of the bipartite graph has its private pentagon
+\(xlryzx\). Deleting \(z\) makes the graph bipartite.
+Our next construction keeps a large family of private odd cycles even after
+one passes to a chromatically critical induced subgraph.
+
+\begin{theorem}\label{thm:odd}
+For every integer \(k\ge5\) and real \(M>0\) there is an explicitly specified
+finite triangle-free \(k\)-vertex-critical graph \(F\) such that
+\[
+ r_7^{\mathrm{odd}}(F)>M h(F)|V(F)|.
+\]
+\end{theorem}
+\begin{proof}
+\emph{1. A critical core with optional edges.}
+Use terminals \(t_0,\ldots,t_m\), \(m\ge2\). In cell \(i\) join \(a_i\) and
+\(b_i\) to each other and to both \(t_{i-1},t_i\). Add \(t_0t_m\) and any
+further edges \(a_it_j\). Three colors force the two terminals of every cell
+to take the same third color, contradicting \(t_0t_m\).
+
+After deleting \(a_i\) or \(b_i\), color terminals on the left of the broken
+cell 1 and those on the right 2. Give the surviving cell vertex color 3.
+In every other cell give \(a\) color 3 and \(b\) the color in \(\{1,2\}\)
+different from its terminals. After deleting an internal terminal, color the
+terminals on its two sides 1 and 2. Every cell now has monochromatic surviving
+terminals and admits the same assignment. After deleting an end terminal use
+color 1 on all other terminals. The optional edges respect all these colorings.
+Restoring a deleted vertex with color 4 proves four-chromaticity.
+Join the core to a clique of order \(k-4\), selecting one clique vertex \(z\).
+Colors add under joins, so the join is \(k\)-vertex-critical. In addition each
+edge \(zt_j\) is indispensable. Deleting it allows three colors on the
+core minus \(t_j\), with \(t_j\) assigned the exclusive color of \(z\).
+
+\smallskip\noindent
+\emph{2. A triangle-free inequality gadget.}
+For a graph \(X\), the Mycielski graph \(M(X)\) keeps each original vertex
+\(i\), adds an independent shadow \(i'\) adjacent to the old neighbors of
+\(i\), and adds an apex \(w\) adjacent to all shadows. If \(\chi(X)=t\),
+copy a \(t\)-coloring to the shadows and use a new color at \(w\).
+Conversely, in any \(t\)-coloring of \(M(X)\), replace the color of each
+original having the apex color by its shadow's color. These originals are
+independent and their unchanged neighbors see the corresponding shadows.
+This would color \(X\) with \(t-1\) colors. Also \(M(X)\) is triangle-free
+if \(X\) is, since the old neighbors of each shadow are independent.
+
+Suppose deleting any edge of \(X\) permits \(t-1\) colors and \(X\) has no
+isolated vertices. Deleting a vertex does too, by restricting a coloring after
+deletion of an incident edge. We show edge-criticality of \(M(X)\).
+For a deleted original edge \(ij\), take a \((t-1)\)-coloring of \(X-ij\)
+with \(i,j\) sharing color 1, as they must. Copy it to the shadows, give all
+shadows of color 1 the fresh color \(t\), and color the apex 1.
+For deletion of \(ij'\), use the same initial coloring and its copy, change
+original \(j\) alone to \(t\), and color the apex \(t\). For deletion of
+\(wi'\), use a \(t\)-coloring of \(X\) with \(i\) alone in color \(t\),
+copy it to the shadows and give the apex \(t\).
+These are all edge types, up to interchange of \(i,j\). Starting at \(C_5\),
+we obtain a triangle-free, edge- and vertex-critical \(k\)-chromatic graph
+\(W=M^{k-3}(C_5)\).
+
+Choose an original pentagon edge \(xy\) of \(W\). To replace the directed
+choice \(p,q\) of ends of an old edge, remove the edge, take a fresh \(W-xy\),
+identify \(x=p\) and add the edge \(yq\). Every \((k-1)\)-coloring of
+\(W-xy\) gives \(x,y\) the same color, and one exists. Thus distinct prescribed
+terminal colors extend by permutation, and equal colors cannot extend.
+Deleting an internal vertex other than \(y\) makes equal terminal colors
+possible by coloring \(W\) minus that vertex, since \(x,y\) then differ. If \(y\) is
+deleted, color \(W-y\). If \(p\) is deleted, color \(W-x\) and permute colors
+to avoid the prescribed color of \(q\) at \(y\). If \(q\) is deleted, use
+\(W-xy\). Each replacement contains a five-edge \(p,q\) path along the old
+pentagon detour and then \(yq\).
+
+\smallskip\noindent
+\emph{3. Keeping the seven-cycles under critical extraction.}
+Keep all \(za_i\) and all \(a_it_j\) as direct edges, including the mandatory
+cell edges of the latter form. Replace every other old edge as above,
+directing \(zt_j\) from \(z\). The direct graph is bipartite. A replacement
+is triangle-free, meets the rest only at its terminals, and supplies neither
+an edge nor a two-edge path between them. The expansion is triangle-free.
+Any \((k-1)\)-coloring would descend to the joined core. Yet deleting any old
+vertex permits \(k-1\) colors by the preceding extension rules. The same holds
+after deleting any internal vertex of a \(zt_j\) replacement, since the old
+edge \(zt_j\) was indispensable. Thus every induced subgraph still requiring
+\(k\) colors contains all old vertices and all interiors of these particular
+replacements. Take a minimal induced non-\((k-1)\)-colorable subgraph \(F\).
+Giving a restored vertex a new color shows \(\chi(F)=k\).
+For each retained \(a_it_j\), the edges \(za_i,a_it_j\) and the five-edge path
+back to \(z\) form a seven-cycle in \(F\). Projection onto the \(a_it_j\)
+coordinates proves their independence, even when the paths coincide as in
+Figure~\ref{fig:seven}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.85cm,line width=.55pt,
+    dot/.style={circle,fill=black,inner sep=1.7pt},font=\small]
+\coordinate (z) at (0,0);
+\coordinate (t) at (5,0);
+\coordinate (a) at (2.5,1.35);
+\coordinate (b) at (2.5,.45);
+\coordinate (v4) at (.65,-.70);
+\coordinate (v3) at (1.8,-1.03);
+\coordinate (v2) at (3.2,-1.03);
+\coordinate (y) at (4.35,-.70);
+\draw (a)--(z)--(b);
+\draw[line width=1.35pt] (a)--(t)--(b);
+\draw (z)--(v4)--(v3)--(v2)--(y)--(t);
+\foreach \v in {z,t,a,b,v4,v3,v2,y}{\node[dot] at (\v) {};}
+\node[left] at (z) {\(z\)};
+\node[right] at (t) {\(t_j\)};
+\node[above] at (a) {\(a_i\)};
+\node[below] at (b) {\(a_{i'}\)};
+\node[below right,inner sep=2pt] at (y) {\(y\)};
+\end{tikzpicture}
+\caption{Two seven-cycles through \(t_j\) share the five-edge path in its
+replacement. Each cycle contains exactly one of the two heavy edges.
+Only the edges used by these cycles are shown.}\label{fig:seven}
+\end{figure}
+
+\smallskip\noindent
+\emph{4. A finite choice with bounded Hadwiger number.}
+For fixed \(k\) take \(C=100(k+1)^2(|V(W)|+1)^2\).
+There are at most \(Cm\) vertices and at most \(Cm\) deterministic edges in
+the expansion. Before optional additions the core has \(3m+1+k-4\) vertices
+and at most \(5m+1+(k-4)(3m+1)+\binom{k-4}{2}\) edges. Each replacement uses
+at most \(|V(W)|\) new vertices and \(|V(W)|^2+1\) edges.
+Toss independent fair coins on the \(m(m+1)\) positions \(a_it_j\), always
+retaining mandatory edges. The retained count dominates a binomial variable
+of mean \(m(m+1)/2\) and variance \(m(m+1)/4\). The probability of fewer
+than \(m^2/4\) edges is at most \(4(m+1)/(m(m+2)^2)\) by Chebyshev's
+inequality.
+
+Fix an integer \(A>4CM\) and put \(m=AH\). There are at most
+\((H+2)^{CAH}\) labelings by \(H+1\) proposed branches and an unused set.
+In a labeling with nonempty branches at least half have size at most \(2CA\),
+giving at least \(\floor{H^2/16}\) pairs of small branches for \(H\ge16\).
+At most \(CAH\) pairs touch on deterministic edges. Every other small pair
+fails to touch with probability at least \(\epsilon=2^{-(2CA)^2}\).
+Distinct branch pairs use disjoint edge variables, even if they share a
+branch. Ignoring connectedness gives an upper bound for the model probability.
+
+For a deterministic specification take \(A=\floor{4CM}+1\) and the least
+integer \(H\ge16\) for which \(E=\floor{H^2/16}-CAH>0\) and
+\[
+ \frac{4(m+1)}{m(m+2)^2}+(H+2)^{CAH}(1-\epsilon)^E<1 .
+\]
+Such \(H\) exist arbitrarily far out, since the logarithm of the second term
+is at most \(CAH\ln(H+2)-\epsilon E\), which tends to \(-\infty\).
+Choose the lexicographically first coin string with at least \(m^2/4\) retained
+edges and no \(K_{H+1}\) model, then the first inclusion-minimal \(F\) in a
+fixed ordering. Both selections are finite. We have \(h(F)\le H\),
+\(|V(F)|\le Cm\), and \(r_7^{\mathrm{odd}}(F)\ge m^2/4>M H|V(F)|\).
+\end{proof}
+
+\step{Two ratios}
+Given \(0<\lambda<1\), fix \(\beta>\lambda/(1-\lambda)\).
+Choose \(A\) large enough for
+\(A^2/4>M(\beta+2)(CA+\beta+1)\), then use the construction and join \(F\)
+to \(K_t\), \(t=\ceil{\beta H}\). Joins preserve vertex-criticality.
+Appending the \(t\) vertices as singleton branches, and conversely discarding
+the branches meeting the clique, shows that the Hadwiger number increases by
+exactly \(t\). The chromatic number increases by \(t\) as well. Thus the
+resulting \(J\) has \(\chi(J)/h(J)>\lambda\), and the original private
+coordinates still give \(r_7^{\mathrm{odd}}(J)>Mh(J)|V(J)|\), since
+\(h(J)\le(\beta+2)H\) and \(|V(J)|\le(CA+\beta+1)H\).
+
+Alternatively, keep triangle-freeness. Use a sufficiently large odd \(H=2j+1\)
+and carry out the construction with \(2M\) in place of \(M\), so the rank
+exceeds \(2MH|V(F)|\). Dvo\v{r}\'ak and Kawarabayashi
+\cite[Theorem~2]{DK} give a triangle-free \(X\) of treewidth at most \(2j\)
+and chromatic number at least \(j+2\). Its Hadwiger number is at most \(2j+1\). In a tree decomposition the bags meeting a connected branch form a subtree.
+For pairwise touching branches these subtrees intersect pairwise, and the
+Helly property of subtrees gives a bag meeting them all. Indeed, root the tree
+and choose a subtree whose topmost vertex is deepest. For any other subtree,
+the path from its topmost vertex to an intersection passes through the chosen vertex.
+Take the disjoint union of \(X\) and \(t\) copies of \(F\), with
+\(t|V(F)|\ge|V(X)|\). The Hadwiger number is at most \(H\), the ratio
+\(\chi/h\ge(j+2)/(2j+1)>1/2\), and ranks add on distinct edge sets.
+The resulting rank exceeds \(MH\) times the total order.
+
+\step{Alon--Tarsi numbers}
+Fix orientations for the factors of the graph polynomial
+\(\prod_{uv\in E}(x_u-x_v)\). Its Alon--Tarsi number \(\mathrm{AT}(G)\)
+is the least \(q\) for which a monomial with nonzero coefficient has all
+exponents at most \(q-1\) \cite{AT}. Homogeneity gives
+\(\mathrm{AT}(G)\ge1+\ceil{|E|/|V|}\). Since \(r_7^{\mathrm{odd}}(F)\le|E(F)|\),
+Theorem~\ref{thm:odd} makes \(\mathrm{AT}(F)/h(F)\) arbitrarily large even at
+each fixed \(k\ge5\) under triangle-freeness and vertex-criticality.
+
+For every nonempty bipartite graph \(G\), one has
+\[
+ \mathrm{AT}(G)=1+\ceil{\max_{\varnothing\ne U\subseteq V(G)}\frac{|E(G[U])|}{|U|}}.
+\]
+Choosing one endpoint for each factor with at most \(d\) choices charged to
+any vertex is a matching problem from edges to \(d\) slots at each endpoint.
+Hall's inequalities are equivalent to \(|E(G[U])|\le d|U|\) for every \(U\).
+Every family of edges has all its ends in some \(U\), and the edges of each
+\(G[U]\) give the converse. With factors ordered left minus right, every
+contribution to a given exponent vector has the same sign, determined by the
+sum of the exponents on the right. Feasibility thus implies noncancellation.
+For example \(K_{3,4}\) has maximum induced edge-to-vertex ratio \(12/7\) and
+Alon--Tarsi number three.
+
+\clearpage
+\appendix
+\section{Certificates for bounded codegree}\label{app:a}
+Each interval \([L,U]\) uses the cap \(D=4k\). In the four witness columns
+use \(d=\ceil{cL}-1\). A code \(\mathrm S i/j\) selects \eqref{eq:shore}
+with \(p=i/100,\ b=j\), and \(\mathrm B i/j/t\) selects \eqref{eq:blue}
+with \(\gamma=i/100,\ \alpha=j/100,\ p=t/200\). The first column also supplies
+the mixing parameters for \eqref{eq:mixed} when \(L\ge31\).
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{@{}rrr@{\hspace{13pt}}llll@{}}
+\toprule
+\multicolumn{3}{c}{Interval and cap}&\multicolumn{4}{c}{Witness for \((s,c)\)}\\
+\cmidrule(r){1-3}\cmidrule(l){4-7}
+\(L\)&\(U\)&\(k\)&\((1,8)\)&\((2,35/4)\)&\((3,37/4)\)&\((6,99/10)\)\\
+\midrule
+11 & 11 & 34 & \texttt{S16/7} & \texttt{S24/15} & \texttt{S28/20} & \texttt{S36/30} \\
+12 & 12 & 38 & \texttt{S15/7} & \texttt{S23/16} & \texttt{S27/21} & \texttt{S35/31} \\
+13 & 13 & 41 & \texttt{S15/8} & \texttt{S23/17} & \texttt{S26/22} & \texttt{S34/33} \\
+14 & 14 & 44 & \texttt{S14/8} & \texttt{S21/17} & \texttt{S26/24} & \texttt{S33/35} \\
+15 & 15 & 48 & \texttt{S14/8} & \texttt{S21/18} & \texttt{S25/24} & \texttt{S32/36} \\
+16 & 16 & 51 & \texttt{S13/8} & \texttt{S20/18} & \texttt{S24/25} & \texttt{S31/37} \\
+17 & 18 & 59 & \texttt{B75/80/24} & \texttt{S20/19} & \texttt{S23/25} & \texttt{S30/38} \\
+19 & 20 & 66 & \texttt{B75/80/22} & \texttt{S19/21} & \texttt{S22/27} & \texttt{S28/40} \\
+21 & 22 & 73 & \texttt{B75/85/20} & \texttt{S18/22} & \texttt{S21/28} & \texttt{S27/42} \\
+23 & 24 & 81 & \texttt{B75/85/20} & \texttt{S17/22} & \texttt{S20/30} & \texttt{S26/45} \\
+25 & 26 & 89 & \texttt{B75/85/19} & \texttt{S16/23} & \texttt{S19/31} & \texttt{S25/47} \\
+27 & 28 & 97 & \texttt{B75/85/18} & \texttt{S16/25} & \texttt{S19/33} & \texttt{S24/49} \\
+\addlinespace[2pt]
+29 & 30 & 107 & \texttt{B75/85/18} & \texttt{S15/25} & \texttt{S18/34} & \texttt{S23/50} \\
+31 & 32 & 115 & \texttt{B67/85/17} & \texttt{S15/27} & \texttt{S17/34} & \texttt{S22/51} \\
+33 & 33 & 119 & \texttt{B67/85/16} & \texttt{S14/27} & \texttt{S17/36} & \texttt{S22/54} \\
+34 & 34 & 125 & \texttt{B67/85/16} & \texttt{S14/27} & \texttt{S16/35} & \texttt{S22/56} \\
+35 & 36 & 133 & \texttt{B67/85/16} & \texttt{B67/85/24} & \texttt{S16/36} & \texttt{S21/55} \\
+37 & 39 & 143 & \texttt{B67/85/15} & \texttt{B67/85/24} & \texttt{S16/39} & \texttt{S21/59} \\
+40 & 42 & 155 & \texttt{B67/85/15} & \texttt{B67/85/23} & \texttt{S15/39} & \texttt{S20/60} \\
+43 & 46 & 169 & \texttt{B67/85/14} & \texttt{B67/85/23} & \texttt{S15/42} & \texttt{S19/61} \\
+47 & 50 & 185 & \texttt{B67/85/14} & \texttt{B67/85/22} & \texttt{S14/43} & \texttt{S18/64} \\
+51 & 55 & 204 & \texttt{B67/85/13} & \texttt{B67/90/20} & \texttt{S13/43} & \texttt{S17/64} \\
+56 & 60 & 223 & \texttt{B67/85/13} & \texttt{B67/90/20} & \texttt{S13/48} & \texttt{S15/63} \\
+61 & 65 & 243 & \texttt{B67/90/12} & \texttt{B67/90/19} & \texttt{B67/90/24} & \texttt{S14/64} \\
+\addlinespace[2pt]
+66 & 73 & 274 & \texttt{B67/90/11} & \texttt{B67/90/19} & \texttt{B67/90/24} & \texttt{S13/64} \\
+74 & 82 & 307 & \texttt{B67/90/11} & \texttt{B67/90/18} & \texttt{B67/90/23} & \texttt{S12/64} \\
+83 & 92 & 349 & \texttt{B67/90/10} & \texttt{B67/90/17} & \texttt{B60/90/21} & \texttt{S11/64} \\
+93 & 104 & 395 & \texttt{B67/90/10} & \texttt{B60/90/15} & \texttt{B60/90/20} & \texttt{S10/64} \\
+105 & 117 & 447 & \texttt{B60/90/9} & \texttt{B60/90/15} & \texttt{B60/90/19} & \texttt{S9/64} \\
+118 & 132 & 507 & \texttt{B60/90/8} & \texttt{B60/90/14} & \texttt{B60/90/18} & \texttt{S8/64} \\
+133 & 148 & 575 & \texttt{B60/90/8} & \texttt{B60/90/13} & \texttt{B60/90/18} & \texttt{S7/64} \\
+149 & 166 & 647 & \texttt{B60/90/8} & \texttt{B60/90/13} & \texttt{B60/92/16} & \texttt{S6/64} \\
+167 & 187 & 740 & \texttt{B60/90/7} & \texttt{B60/92/12} & \texttt{B60/92/16} & \texttt{B60/92/26} \\
+188 & 210 & 840 & \texttt{B60/92/7} & \texttt{B60/92/11} & \texttt{B60/92/15} & \texttt{B60/92/24} \\
+211 & 248 & 1020 & \texttt{B60/92/6} & \texttt{B60/92/11} & \texttt{B60/92/15} & \texttt{B60/92/24} \\
+249 & 293 & 1225 & \texttt{B60/92/6} & \texttt{B60/92/10} & \texttt{B60/92/14} & \texttt{B60/95/22} \\
+\addlinespace[2pt]
+294 & 382 & 1604 & \texttt{B60/92/6} & \texttt{B60/92/10} & \texttt{B60/95/13} & \texttt{B60/95/22} \\
+383 & 574 & 2420 & \texttt{B60/95/5} & \texttt{B60/95/9} & \texttt{B60/95/12} & \texttt{B60/95/21} \\
+575 & 1035 & 4446 & \texttt{B60/95/5} & \texttt{B60/95/8} & \texttt{B60/95/11} & \texttt{B60/95/19} \\
+1036 & 1864 & 8306 & \texttt{B60/95/4} & \texttt{B60/95/6} & \texttt{B60/95/9} & \texttt{B60/95/15} \\
+1865 & 3357 & 15752 & \texttt{B60/95/3} & \texttt{B60/95/5} & \texttt{B60/95/7} & \texttt{B60/95/12} \\
+3358 & 6044 & 28647 & \texttt{B60/95/2} & \texttt{B60/95/4} & \texttt{B60/95/5} & \texttt{B60/95/9} \\
+6045 & 10881 & 52625 & \texttt{B60/95/2} & \texttt{B60/95/3} & \texttt{B60/95/4} & \texttt{B60/95/7} \\
+10882 & 19587 & 98479 & \texttt{B60/95/1} & \texttt{B60/95/2} & \texttt{B60/95/3} & \texttt{B60/95/5} \\
+19588 & 32767 & 171276 & \texttt{B60/95/1} & \texttt{B60/95/2} & \texttt{B60/95/2} & \texttt{B60/95/4} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{How to check an interval}
+In each alternative \eqref{eq:hosts}, take the floor \(N\) of the order bound
+and the ceiling \(e\) of the degree bound. Partition \(e+1,\ldots,N\)
+into successive bins \([u,v]\) of \(\max(1,\floor{k/64})\) integers each,
+truncating the last bin. Use \(b_0=v-1-e\) and compute the \(P_i\) of
+Lemma~\ref{lem:packet} at \(v\). These endpoint factors bound the whole bin. For \(j<e+1\) the factor is \(1-(e+1-j)/(n-j)\), increasing in \(n\). For \(j\ge e+1\) it is one.
+
+For \(1\le a\le\min(12,\floor{u/(U+1)})\) let \(g=1-(2^{a-1}-1)P_a\).
+When \(g>0\) take
+\[
+ r=\min\{\floor{u/a},\,1+\floor{g/P_{2a}}\},
+\]
+using \(r=\floor{u/a}\) if \(P_{2a}=0\). For at least one such \(a\) in
+each bin, \(r\ge2\) and \(2rg-r(r-1)P_{2a}>2U\). Thus every order in the
+bin admits the required model. The 45 intervals account for 8,676 bins.
+For the refined caps in Section~\ref{sec:caps}, the numbers of individual
+host orders, with alternatives counted separately, are \(77,82,98\).
+The single-order packet test succeeds except at \(3,4,4\) orders, respectively,
+and \eqref{eq:peel} succeeds on all eleven exceptions.
+
+To check a witness of type \(\mathrm S\), use the exact lower-tail identity
+\[
+ \E[(X-1)\mathbf1_{\{X\ge b\}}]
+ =dp-1-\sum_{j=0}^{\min(d,b-1)}(j-1)\binom dj p^j(1-p)^{d-j}.
+\]
+For either \eqref{eq:blue} or \eqref{eq:mixed} set \(p\ell=P/Q\) in
+lowest terms and replace \(\sqrt{p\ell}\) in the failure bounds by
+\(\operatorname{isqrt}(\floor{10^{12}P/Q})/10^6\), where
+\(\operatorname{isqrt}(t)=\floor{\sqrt t}\).
+This increases the failure bound and gives a rational lower estimate of the
+gain. All 180 codegree witnesses give more than \(4k\), as do the 135 mixed
+witnesses with the three indicated caps replaced. In those mixed witnesses
+\(w>0,\ u<1\).
+
+For example, the girth-five comparison at \(H=14\) uses \(D=176,\ d=86\),
+\(\ell=129/2,\ p\ell=1161/100,\ A=2,\ w=72\). Even the coarser bound
+\(\sqrt{p\ell}>3407/1000\) gives \(u\le u_0=455/3407\). The resulting lower estimate is
+\[
+ \frac{9\cdot84}{50}+
+ \frac{41}{25}\left(72(1-u_0)-\frac{50}{9}\right)+
+ \frac{72(41/50)^2(1-2(2/129+u_0))(1-200/1161)}
+ {(9/50)(1+176(100/1161)^2)}
+\]
+and exceeds 176 by exactly \(43231952908/476490908115\).
+
+\section{Certificates for the unrestricted density bound}\label{app:b}
+Start with \(L=294\). Read the upper endpoints \(U\) from left to right,
+one row at a time, setting \(k=5L-1\) and then \(L=U+1\) for the next
+interval. The bin test of Appendix~\ref{app:a} succeeds in each of the four
+host alternatives. The 42 intervals cover every integer through \(10000\)
+and contribute another 7,367 bins.
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+\multicolumn{6}{c}{Successive upper endpoints \(U\)}\\
+\midrule
+351 & 420 & 499 & 590 & 696 & 818\\
+957 & 1113 & 1277 & 1462 & 1652 & 1847\\
+2047 & 2255 & 2446 & 2626 & 2805 & 2994\\
+3196 & 3407 & 3628 & 3860 & 4104 & 4359\\
+4625 & 4901 & 5189 & 5486 & 5793 & 6110\\
+6435 & 6770 & 7113 & 7461 & 7817 & 8176\\
+8539 & 8901 & 9267 & 9630 & 9995 & 10000\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\step{Scope of the computation}
+The accompanying Python program checks all \(16{,}043\) bins and the strict
+witness inequalities with integers and fractions. It constructs private
+cycle vectors and computes exact chromatic numbers, Hadwiger numbers and
+maximum minor average degrees on all 1,100 labeled graphs of orders zero
+through five. Additional finite examples check painting, correspondence
+assignments, the critical gadget, and its private seven-cycles.
+The general contraction inequalities, the infinite estimates, and the
+probabilistic existence construction are proved in the text. The program
+also checks the small rational comparisons used in the analytic proof of
+Theorem~\ref{thm:eleven}.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the coloring and
+minor-density problems, directed the proof strategy, and take responsibility for the
+content of the paper. Codex and Antigravity contributed to proof exploration,
+verification scripting, and manuscript drafting.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{AKS} N.~Alon, M.~Krivelevich and B.~Sudakov,
+\href{https://doi.org/10.1002/jgt.22937}{Complete minors and average degree: a short proof},
+\emph{J. Graph Theory} \textbf{103} (2023), no.~3, 599--602.
+\bibitem{AT} N.~Alon and M.~Tarsi,
+\href{https://doi.org/10.1007/BF01204715}{Colorings and orientations of graphs},
+\emph{Combinatorica} \textbf{12} (1992), no.~2, 125--134.
+\bibitem{DelPost} M.~Delcourt and L.~Postle,
+\href{https://doi.org/10.1090/jams/1047}{Reducing linear Hadwiger's conjecture to coloring small graphs},
+\emph{J. Amer. Math. Soc.} \textbf{38} (2025), no.~2, 481--507.
+\bibitem{Diestel} R.~Diestel,
+\href{https://doi.org/10.1007/978-3-662-70107-2}{\emph{Graph Theory}},
+6th ed., Graduate Texts in Mathematics 173, Springer, Berlin, 2025.
+\bibitem{DK} Z.~Dvo\v{r}\'ak and K.~Kawarabayashi,
+\href{https://doi.org/10.1016/j.ejc.2017.06.016}{Triangle-free graphs of tree-width \(t\) are \(\ceil{(t+3)/2}\)-colorable},
+\emph{European J. Combin.} \textbf{66} (2017), 95--100.
+\bibitem{DP18} Z.~Dvo\v{r}\'ak and L.~Postle,
+\href{https://doi.org/10.1016/j.jctb.2017.09.001}{Correspondence coloring and its application to list-coloring planar graphs without cycles of lengths 4 to 8},
+\emph{J. Combin. Theory Ser. B} \textbf{129} (2018), 38--54.
+\bibitem{KS} M.~Krivelevich and B.~Sudakov,
+\href{https://doi.org/10.1007/s00039-009-0713-z}{Minors in expanding graphs},
+\emph{Geom. Funct. Anal.} \textbf{19} (2009), no.~1, 294--331.
+\bibitem{KO03} D.~K\"uhn and D.~Osthus,
+\href{https://doi.org/10.1002/rsa.10076}{Minors in graphs of large girth},
+\emph{Random Structures Algorithms} \textbf{22} (2003), no.~2, 213--225.
+\bibitem{KO05} D.~K\"uhn and D.~Osthus,
+\href{https://doi.org/10.1007/s00493-005-0004-8}{Complete minors in \(K_{s,s}\)-free graphs},
+\emph{Combinatorica} \textbf{25} (2005), no.~1, 49--64.
+\bibitem{Mader} W.~Mader,
+\href{https://doi.org/10.1007/BF01350657}{Homomorphism theorems for graphs} (in German),
+\emph{Math. Ann.} \textbf{178} (1968), no.~2, 154--168.
+\bibitem{RW} B.~Reed and D.~R. Wood,
+\href{https://doi.org/10.1017/S0963548315000073}{Forcing a sparse minor},
+\emph{Combin. Probab. Comput.} \textbf{25} (2016), no.~2, 300--322.
+\bibitem{Schauz} U.~Schauz,
+\href{https://doi.org/10.37236/166}{Mr. Paint and Mrs. Correct},
+\emph{Electron. J. Combin.} \textbf{16} (2009), no.~1, Paper~R77.
+\bibitem{ST} Z.-X.~Song and R.~Thomas,
+\href{https://doi.org/10.1016/j.jctb.2005.07.008}{The extremal function for \(K_9\) minors},
+\emph{J. Combin. Theory Ser. B} \textbf{96} (2006), no.~2, 240--252.
+\end{thebibliography}
+\endgroup
+\end{document}
